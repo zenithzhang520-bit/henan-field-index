@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f1ed">
+  <meta name="description" content="黄河档案：河南段遗址、聚落与治理记录。">
+  <title>黄河档案 / HENAN FIELD INDEX</title>
+  <style>
+    :root{--paper:#f1f1ed;--ink:#11120f;--red:#d52b2b;--muted:#666761;--rule:#b9bab4;--soft:#deded8;--safe:env(safe-area-inset-bottom,0px)}
+    *{box-sizing:border-box}
+    html{background:var(--paper);scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","HarmonyOS Sans SC","PingFang SC",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+    button,input,textarea{font:inherit;color:inherit}
+    button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+    .app{width:min(100%,720px);min-height:100svh;margin:0 auto;padding:0 22px calc(104px + var(--safe))}
+    .masthead{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:58px;border-bottom:1px solid var(--ink);gap:12px}
+    .wordmark{font-size:14px;line-height:1.1;font-weight:750;letter-spacing:.02em}
+    .wordmark small{display:block;margin-top:4px;font-size:9px;font-weight:500;letter-spacing:.14em;color:var(--muted)}
+    .issue{font-size:10px;letter-spacing:.12em;text-align:right;color:var(--muted)}
+    main{padding-bottom:20px}
+    .eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .redmark{display:inline-block;width:8px;height:8px;background:var(--red)}
+    .hero-title{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;margin:35px 0 20px}
+    h1{margin:0;font-size:clamp(48px,15vw,76px);line-height:.9;letter-spacing:-.065em;font-weight:760}
+    .hero-number{font-size:11px;line-height:1.45;text-align:right;color:var(--muted);padding-bottom:5px}
+    .intro{max-width:34em;margin:0;padding:14px 0 18px;border-top:1px solid var(--rule);font-size:14px;line-height:1.65}
+    .figure{margin:8px 0 28px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px}
+    .figure img{grid-column:1/-1;width:100%;height:clamp(180px,54vw,340px);object-fit:cover;filter:grayscale(1);display:block}
+    .figure figcaption{font-size:11px;line-height:1.5}
+    .figure figcaption strong{display:block;font-size:14px;font-weight:700}
+    .figure .side-note{text-align:right;font-size:9px;letter-spacing:.08em;color:var(--muted)}
+    .section-head{display:grid;grid-template-columns:54px 1fr auto;align-items:baseline;gap:8px;padding:9px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+    .section-head strong{font-size:13px;letter-spacing:0;color:var(--ink)}
+    .archive-list{margin:0;padding:0;list-style:none}
+    .archive-row{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto 18px;gap:8px;align-items:center;min-height:76px;padding:12px 0;border-bottom:1px solid var(--rule);text-align:left}
+    .archive-row:active{background:var(--soft)}
+    .row-no{align-self:start;padding-top:3px;color:var(--red);font-size:12px;font-weight:700;letter-spacing:.04em}
+    .row-main{min-width:0}
+    .row-title{display:block;font-size:18px;line-height:1.25;font-weight:680;letter-spacing:-.035em}
+    .row-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:10px;color:var(--muted)}
+    .row-date{font-size:10px;color:var(--muted);white-space:nowrap;text-align:right}
+    .row-arrow{font-size:18px;font-weight:300;text-align:right}
+    .rule-title{margin:30px 0 10px;font-size:22px;line-height:1.1;letter-spacing:-.04em}
+    .section-copy{font-size:12px;line-height:1.7;color:var(--muted);max-width:40em}
+    .footnote{margin-top:28px;padding-top:10px;border-top:1px solid var(--ink);font-size:9px;line-height:1.6;color:var(--muted)}
+    .search{display:flex;align-items:center;gap:10px;margin:23px 0 18px;padding:0 0 9px;border-bottom:1px solid var(--ink)}
+    .search span{color:var(--red);font-size:18px}
+    .search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:15px;padding:7px 0}
+    .filters{margin:0 0 20px;border-top:1px solid var(--rule)}
+    .filter-line{display:grid;grid-template-columns:58px 1fr;gap:6px;padding:9px 0;border-bottom:1px solid var(--rule)}
+    .filter-label{padding-top:7px;font-size:10px;color:var(--muted)}
+    .filter-options{display:flex;gap:5px 14px;flex-wrap:wrap}
+    .filter-options button{min-height:36px;padding:5px 2px;font-size:11px;color:var(--muted);border-bottom:2px solid transparent}
+    .filter-options button.active{color:var(--ink);border-bottom-color:var(--red);font-weight:700}
+    .countline{display:flex;justify-content:space-between;padding:8px 0;font-size:10px;color:var(--muted)}
+    .page-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 18px}
+    .page-title h1{font-size:44px;line-height:.95}
+    .page-title span{font-size:10px;color:var(--muted);text-align:right}
+    .detail-head{padding:23px 0 13px;border-top:1px solid var(--ink)}
+    .detail-head h1{font-size:clamp(35px,10vw,58px);line-height:.98;margin:12px 0 10px;letter-spacing:-.055em}
+    .detail-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+    .detail-photo{display:block;width:100%;height:clamp(200px,62vw,380px);object-fit:cover;filter:grayscale(1);margin:16px 0 6px}
+    .caption{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:var(--muted)}
+    .detail-tools{display:flex;gap:18px;margin:16px 0 24px;border-bottom:1px solid var(--rule)}
+    .text-action{min-height:43px;padding:8px 0;font-size:11px;border-bottom:2px solid transparent}
+    .text-action.active,.text-action:active{border-bottom-color:var(--red)}
+    .detail-section{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--rule)}
+    .detail-section h2{margin:2px 0;font-size:10px;font-weight:600;color:var(--muted)}
+    .detail-section p{margin:0;font-size:13px;line-height:1.7}
+    .source{margin-top:25px;padding:12px 0;border-top:1px solid var(--ink);font-size:10px;line-height:1.65}
+    .source a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+    .note-box{margin-top:24px;padding:12px 0;border-top:1px solid var(--ink)}
+    .note-box h2{font-size:14px;margin:0 0 12px}
+    .note-box input,.note-box textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--rule);outline:0;background:transparent;padding:11px 0;font-size:12px;resize:vertical}
+    .note-box textarea{min-height:76px}
+    .submit{margin-top:10px;min-height:44px;padding:8px 14px;background:var(--ink);color:var(--paper);font-size:11px}
+    .notice{padding:10px 0;border-top:1px solid var(--rule);font-size:11px;color:var(--red)}
+    .memory-stats{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+    .stat{padding:13px 10px 13px 0}.stat+ .stat{padding-left:14px;border-left:1px solid var(--rule)}
+    .stat b{display:block;font-size:32px;line-height:1.1;font-weight:650}.stat span{font-size:10px;color:var(--muted)}
+    .memory-note{padding:12px 0;border-bottom:1px solid var(--rule)}
+    .memory-note strong{font-size:13px}.memory-note p{font-size:12px;line-height:1.6;margin:7px 0;color:var(--muted)}
+    .memory-note small{font-size:9px;color:var(--muted)}
+    .profile-block{padding:12px 0;border-top:1px solid var(--rule)}
+    .profile-block h2{font-size:13px;margin:0 0 6px}
+    .profile-block p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+    .nav{position:fixed;z-index:5;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);display:grid;grid-template-columns:repeat(4,1fr);padding:0 22px calc(5px + var(--safe));background:var(--paper);border-top:1px solid var(--ink)}
+    .nav button{position:relative;min-height:56px;padding:11px 2px 8px;text-align:left;font-size:10px;color:var(--muted)}
+    .nav button.active{color:var(--ink);font-weight:700}
+    .nav button.active:before{content:"";position:absolute;top:-1px;left:0;width:18px;height:3px;background:var(--red)}
+    .nav small{display:block;margin-top:4px;font-size:8px;letter-spacing:.08em;color:var(--muted)}
+    .toast{position:fixed;z-index:9;left:50%;bottom:calc(70px + var(--safe));transform:translateX(-50%);padding:9px 13px;background:var(--ink);color:var(--paper);font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+    .toast.show{opacity:1}
+    @media(min-width:700px){.app{padding-inline:34px}.nav{padding-inline:34px}.archive-row{grid-template-columns:56px minmax(0,1fr) 100px 22px}.hero-title{margin-top:48px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="masthead">
+      <div class="wordmark">黄河档案<small>HENAN FIELD INDEX</small></div>
+      <div class="issue">档案项目 / 001—006<br>数字田野 · 河南</div>
+    </header>
+    <main id="content"></main>
+  </div>
+  <nav class="nav" aria-label="主导航">
+    <button data-page="home" onclick="navigate('home')">索引<small>INDEX</small></button>
+    <button data-page="explore" onclick="navigate('explore')">检索<small>SEARCH</small></button>
+    <button data-page="memory" onclick="navigate('memory')">记忆<small>MEMORY</small></button>
+    <button data-page="profile" onclick="navigate('profile')">说明<small>NOTES</small></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const records=[
+      {id:'yangshao-village',title:'仰韶村遗址',city:'三门峡',era:'仰韶',date:'1921 / 2020',topic:'聚落',type:'遗址',summary:'仰韶文化命名地之一。发掘记录呈现了豫西史前聚落的空间与日常。',intro:'遗址位于三门峡市渑池县仰韶镇，是认识黄河流域史前聚落的重要地点。',arch:'历次发掘发现房址、墓葬、灰坑、窖穴与道路，并出土陶器、玉器、石器和骨器。',reading:'遗址分期、聚落演变与年代需以考古报告为准；本条目将遗址作为考古现场呈现，不把文化归属简化为单一结论。',source:'渑池县人民政府：仰韶村遗址介绍',url:'https://www.mianchi.gov.cn/23482/2024/2/2158567.html',credit:'Gary Todd，仰韶彩陶钵参考图；CC0',image:'cover_yangshao.jpg',art:'illus_yangshao.svg'},
+      {id:'erlitou',title:'二里头遗址',city:'洛阳',era:'夏商',date:'距今约 3,800 年',topic:'都邑',type:'遗址',summary:'宫城、道路与作坊遗存，为早期都邑研究提供重要材料。',intro:'遗址位于洛阳偃师二里头村附近，是夏商周断代工程与中华文明探源工程的重要研究对象。',arch:'已发现宫城、城市道路网、宫殿建筑群、青铜礼器和官营作坊区等遗存。遗址发掘面积仍有限。',reading:'二里头与夏代都邑的关系属于持续讨论的学术议题；页面保留“研究对象”的表述，不把推论写成定论。',source:'国家发展和改革委员会：二里头遗址介绍',url:'https://www.ndrc.gov.cn/xwdt/ztzl/dyhgjwhgy/202209/t20220920_1335799_ext.html',credit:'Windmemories，二里头遗址现场照片；CC BY-SA 4.0',image:'cover_erlitou.jpg',art:'illus_erlitou.svg'},
+      {id:'zhengzhou-shang',title:'郑州商城遗址',city:'郑州',era:'商代前期',date:'商代前期',topic:'城垣',type:'遗址',summary:'内城城垣与宫殿区遗存，勾勒早商都城的空间结构。',intro:'郑州商城位于郑州商代遗址中部，是商代前期都城遗址。',arch:'相关资料记载遗址区域约 25 平方千米，内城城垣周长约 7 公里，部分墙体遗存仍可见。',reading:'年代分期与城址范围以正式考古报告和保护资料为准。',source:'郑州市人民政府：郑州商城遗址介绍',url:'https://www.zhengzhou.gov.cn/view22/6472622.jhtml',credit:'Gary Lee Todd，商代青铜鼎参考图；CC0',image:'cover_shangbronze.jpg',art:'illus_shang.svg'},
+      {id:'suitang-luoyang',title:'隋唐洛阳城',city:'洛阳',era:'隋唐',date:'始建于 605 年',topic:'都城',type:'城址',summary:'宫城、城门与城市中轴，记录都城规划的延续与变迁。',intro:'隋唐洛阳城始建于 605 年，历经隋、唐、五代与北宋，长期承担都城或西京功能。',arch:'今日遗址展示包括明堂、天堂、应天门、九洲池等地点；遗址展示建筑与历史原物须加以区分。',reading:'城市沿革与遗址范围仍应结合考古报告阅读。',source:'洛阳市人民政府：隋唐洛阳城相关介绍',url:'https://www.ly.gov.cn/public-jc/2024/06-13/6103.html',credit:'Rongcan Lu，应天门现状照片；CC0',image:'cover_suitang.jpg',art:'illus_suitang.svg'},
+      {id:'dongjing-kaifeng',title:'北宋东京城遗址',city:'开封',era:'北宋',date:'960—1127',topic:'城市',type:'城址',summary:'都城遗址隐于今日城市肌理之下，见证汴京空间的历史层积。',intro:'北宋东京位于今天的开封市区，是北宋都城。',arch:'开封市历史文化名城保护名录将其列为古遗址和国家级文物保护单位。具体遗址范围需以保护资料为准。',reading:'本条目不以《清明上河图》替代考古图，也不将画作场景当作遗址复原。',source:'开封市人民政府：历史文化名城保护名录',url:'https://www.kaifeng.gov.cn/',credit:'张择端《清明上河图》局部；Public Domain Mark',image:'cover_song.jpg',art:'illus_song.svg'},
+      {id:'huzi-dike',title:'瓠子堵口与堤址',city:'濮阳',era:'汉代记忆',date:'点位待核',topic:'水利',type:'治理',summary:'治理事件见于史籍与规划线索，具体遗址位置仍待进一步核对。',intro:'河南省黄河国家文化公园相关规划列出黄河故道、瓠子堵口与瓠子堤遗址等资源。',arch:'当前公开材料不足以确认具体点位、保护范围和考古记录，因此不提供地图定位或现场复原。',reading:'把史籍事件、规划列项与考古确认分开记录；新资料补入时保留出处与查核时间。',source:'河南省黄河国家文化公园（河南段）相关规划',url:'https://oss.henan.gov.cn/typtfile/20240327/29099b3e9c374770814306ef7329ff3f.pdf',credit:'Windmemories，荥阳阴马沟黄河实景；CC BY-SA 4.0，不代表遗址点位',image:'cover_huanghe.jpg',art:'illus_yellow_river.svg'}
+    ];
+    const eraOptions=['全部','仰韶','夏商','商代前期','隋唐','北宋','汉代记忆'],cityOptions=['全部','三门峡','洛阳','郑州','开封','濮阳'],topicOptions=['全部','聚落','都邑','城垣','都城','城市','水利'];
+    let page='home',query='',era='全部',city='全部',topic='全部',currentId='',favorites=JSON.parse(localStorage.getItem('river-index:favorites')||'[]'),notes=JSON.parse(localStorage.getItem('river-index:notes')||'[]');
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function save(){localStorage.setItem('river-index:favorites',JSON.stringify(favorites));localStorage.setItem('river-index:notes',JSON.stringify(notes))}
+    function toast(message){const node=document.getElementById('toast');node.textContent=message;node.classList.add('show');setTimeout(()=>node.classList.remove('show'),1900)}
+    function navigate(next){page=next;currentId='';render();window.scrollTo({top:0,behavior:'smooth'})}
+    function setFilter(key,value){if(key==='era')era=value;if(key==='city')city=value;if(key==='topic')topic=value;render()}
+    function updateQuery(input){query=input.value;const start=input.selectionStart;render();const next=document.querySelector('.search input');if(next){next.focus();next.setSelectionRange(start,start)}}
+    function filtered(){return records.filter(r=>(era==='全部'||r.era.includes(era)||r.date.includes(era))&&(city==='全部'||r.city===city)&&(topic==='全部'||r.topic===topic)&&(!query||`${r.title}${r.city}${r.era}${r.summary}${r.topic}`.toLowerCase().includes(query.toLowerCase())))}
+    function row(r){const n=String(records.indexOf(r)+1).padStart(2,'0');return `<li><button class="archive-row" onclick="openRecord('${r.id}')"><span class="row-no">${n}</span><span class="row-main"><span class="row-title">${esc(r.title)}</span><span class="row-meta"><span>${esc(r.city)}</span><span>${esc(r.era)}</span><span>${esc(r.topic)}</span></span></span><span class="row-date">${esc(r.date)}</span><span class="row-arrow">→</span></button></li>`}
+    function list(items){return `<ul class="archive-list">${items.map(row).join('')||'<li class="notice">没有匹配记录。调整筛选条件后再试。</li>'}</ul>`}
+    function home(){const lead=records[0];return `<div class="hero-title"><h1>黄河<br>档案</h1><div class="hero-number">河南段<br>FIELD INDEX<br><b>06 / 06</b></div></div><p class="intro">沿黄的聚落、城址与治理记录。以遗址为索引，区分已发现、历史记载与仍待核实的线索。</p><figure class="figure"><img src="${lead.image}" alt="${esc(lead.title)}的参考影像"><figcaption><strong>01　${esc(lead.title)}</strong>${esc(lead.city)} / ${esc(lead.era)} / 聚落</figcaption><div class="side-note">现场照片<br>非历史复原</div></figure><div class="section-head"><span>编号</span><strong>档案索引</strong><span>河南 / 06 项</span></div>${list(records)}<h2 class="rule-title">编目原则</h2><p class="section-copy">年代以来源资料为准；考古发现、史籍记载和解释性推断分栏呈现。暂缺可靠证据的点位明确标注“待核”。</p><div class="footnote">资料范围：黄河中下游河南段。页面为文化档案演示，不提供实时开放信息或导航。</div>`}
+    function optionLine(label,items,value,key){return `<div class="filter-line"><div class="filter-label">${label}</div><div class="filter-options">${items.map(x=>`<button class="${value===x?'active':''}" aria-pressed="${value===x}" onclick="setFilter('${key}','${x}')">${x}</button>`).join('')}</div></div>`}
+    function search(){return `<label class="search"><span>⌕</span><input aria-label="搜索档案" placeholder="搜索地点、年代或主题" value="${esc(query)}" oninput="updateQuery(this)"></label>`}
+    function explore(){const items=filtered();return `<div class="page-title"><h1>检索</h1><span>SEARCH<br>01—06</span></div>${search()}<div class="filters">${optionLine('年代',eraOptions,era,'era')}${optionLine('地点',cityOptions,city,'city')}${optionLine('主题',topicOptions,topic,'topic')}</div><div class="countline"><span>结果</span><span>${String(items.length).padStart(2,'0')} 项 / 共 06 项</span></div>${list(items)}`}
+    function openRecord(id){currentId=id;page='detail';render();window.scrollTo({top:0,behavior:'smooth'})}
+    function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):favorites.concat(id);save();render();toast(favorites.includes(id)?'已收藏':'已移除')}
+    function detail(){const r=records.find(x=>x.id===currentId)||records[0],n=String(records.indexOf(r)+1).padStart(2,'0');return `<button class="text-action" onclick="navigate('explore')">←　返回索引</button><section class="detail-head"><div class="eyebrow"><span class="redmark"></span>${n} / ARCHIVE　·　${esc(r.topic)}</div><h1>${esc(r.title)}</h1><div class="detail-meta"><span>${esc(r.city)}</span><span>${esc(r.era)}</span><span>${esc(r.date)}</span></div></section><img class="detail-photo" src="${r.image}" alt="${esc(r.title)}参考影像"><div class="caption"><span>${esc(r.credit)}</span><span>非历史复原</span></div><div class="detail-tools"><button class="text-action ${favorites.includes(r.id)?'active':''}" onclick="toggleFavorite('${r.id}')">${favorites.includes(r.id)?'已收藏':'＋ 收藏'}</button><button class="text-action" onclick="document.getElementById('note-text').focus()">＋ 写观察</button></div><section class="detail-section"><h2>地点</h2><p>${esc(r.intro)}</p></section><section class="detail-section"><h2>发现</h2><p>${esc(r.arch)}</p></section><section class="detail-section"><h2>阅读边界</h2><p>${esc(r.reading)}</p></section><section class="source"><b>来源 / SOURCE</b><br>${esc(r.source)}<br><a href="${r.url}" target="_blank" rel="noopener noreferrer">打开来源资料 ↗</a><br><span>图像授权：${esc(r.credit)}</span></section><section class="note-box"><h2>记录一条现场观察</h2><input id="note-tag" placeholder="标签，例如：材料 / 空间 / 疑问" maxlength="24"><textarea id="note-text" placeholder="写下你的观察；内容只保存在当前浏览器。" maxlength="800"></textarea><button class="submit" onclick="saveNote('${r.id}')">保存到本机记忆</button></section>`}
+    function saveNote(id){const field=document.getElementById('note-text'),content=field.value.trim();if(!content){toast('先写下一条观察');return}notes.unshift({id:Date.now().toString(36),record:id,content,tag:document.getElementById('note-tag').value.trim()||'现场观察',date:new Date().toLocaleDateString('zh-CN')});save();toast('已保存在此浏览器');openRecord(id)}
+    function memory(){const saved=records.filter(r=>favorites.includes(r.id));return `<div class="page-title"><h1>记忆</h1><span>LOCAL<br>DEVICE ONLY</span></div><div class="memory-stats"><div class="stat"><b>${String(saved.length).padStart(2,'0')}</b><span>收藏档案</span></div><div class="stat"><b>${String(notes.length).padStart(2,'0')}</b><span>个人记录</span></div></div><div class="section-head"><span>收藏</span><strong>已标记档案</strong><span>${saved.length} 项</span></div>${list(saved)}<h2 class="rule-title">个人观察</h2>${notes.length?notes.map(n=>`<article class="memory-note"><strong>${esc((records.find(r=>r.id===n.record)||{}).title||'档案')}</strong><p>${esc(n.content)}</p><small>${esc(n.tag)}　/　${esc(n.date)}</small></article>`).join(''):'<p class="section-copy">详情页中的观察会保存在此浏览器。可收藏一条档案，或写下第一条记录。</p>'}<div class="footnote">收藏与观察不会自动上传；换浏览器或清除浏览数据后不会同步。</div>`}
+    function exportData(){const blob=new Blob([JSON.stringify({format:'henan-field-index',version:1,exportedAt:new Date().toISOString(),favorites,notes},null,2)],{type:'application/json'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='henan-field-index.json';link.click();URL.revokeObjectURL(link.href);toast('本机备份已导出')}
+    function profile(){return `<div class="page-title"><h1>说明</h1><span>NOTES<br>METHOD</span></div><div class="section-head"><span>项目</span><strong>河南段 / 田野索引</strong><span>2026</span></div><section class="profile-block"><h2>记录方法</h2><p>将地点、年代、发现与解释分开；优先引用政府、考古机构及保护规划公开资料。学术争议保留为问题，资料不足处标注“待核”。</p></section><section class="profile-block"><h2>图像说明</h2><p>照片用于呈现现状或参考物，不作为遗址复原。每张图保留来源与授权标记。</p></section><section class="profile-block"><h2>数据范围</h2><p>本演示选取仰韶村、二里头、郑州商城、隋唐洛阳城、北宋东京与瓠子堤相关线索，共六条。地点与开放情况需以来源方最新信息为准。</p></section><section class="profile-block"><h2>本机数据</h2><p>收藏和观察记录保存在当前浏览器，不包含原生版跨设备同步。</p><button class="submit" onclick="exportData()">导出本机备份</button></section><div class="footnote">项目视觉方向：International Typographic Style / 瑞士国际主义。以网格、左对齐无衬线、非对称层级、纪实影像与节制用色组织信息。</div>`}
+    function render(){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const content=document.getElementById('content');content.innerHTML=page==='home'?home():page==='explore'?explore():page==='memory'?memory():page==='detail'?detail():profile()}
+    render();
+  </script>
+</body>
+</html>
