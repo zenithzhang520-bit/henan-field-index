@@ -170,6 +170,14 @@
     @keyframes river-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     @media(min-width:700px){.river-gallery{margin-inline:-34px}.gallery-label,.gallery-hint{margin-inline:34px}.river-card{width:248px}.river-card img{height:132px}}
     @media(prefers-reduced-motion:reduce){.river-lane-track{animation:none!important;will-change:auto}.river-card,.river-card img{transition:none!important}}
+    @media(prefers-reduced-motion:no-preference){
+      .scroll-reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .72s cubic-bezier(.2,.65,.25,1),transform .78s cubic-bezier(.2,.65,.25,1);transition-delay:var(--reveal-delay,0ms)}
+      .scroll-reveal.is-revealed{opacity:1;transform:translate3d(0,0,0)}
+      .scroll-reveal[data-reveal-kind="image"]{transform:translate3d(0,22px,0) scale(.985)}
+      .scroll-reveal[data-reveal-kind="image"],.scroll-reveal[data-reveal-kind="image"].is-revealed{transition-delay:calc(var(--reveal-delay,0ms) + 90ms)}
+      .scroll-reveal[data-reveal-kind="image"].is-revealed{transform:translate3d(0,0,0) scale(1)}
+    }
+    @media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.is-revealed{opacity:1!important;transform:none!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -213,7 +221,7 @@
     function riverMotion(){const forward=riverScenes.map(r=>riverCard(r)).join(''),reverse=[...riverScenes].reverse().map(r=>riverCard(r,'-1')).join('');return `<section class="river-gallery" aria-label="黄河平行影像导航"><div class="gallery-label"><span>01—04 / RIVER SCENES</span><strong>FIELD IMAGE INDEX</strong></div><div class="river-parallel"><div class="river-lane" data-direction="forward"><div class="river-lane-track"><div class="river-lane-group">${forward}</div><div class="river-lane-group" aria-hidden="true">${riverScenes.map(r=>riverCard(r,'-1')).join('')}</div></div></div><div class="river-lane" data-direction="reverse" aria-hidden="true"><div class="river-lane-track"><div class="river-lane-group">${reverse}</div><div class="river-lane-group" aria-hidden="true">${[...riverScenes].reverse().map(r=>riverCard(r,'-1')).join('')}</div></div></div></div><p class="gallery-hint">点击影像，跳转至对应河段　↗</p></section>`}
     function riverStories(){return `<div class="river-story-list">${riverScenes.map(r=>`<section class="river-entry" id="${r.id}"><div class="river-entry-top"><span class="river-entry-no">${r.no}</span><span class="river-entry-region">${esc(r.place)}</span><span class="river-entry-code">${esc(r.code)}</span></div><h2>${esc(r.name)}</h2><p>${esc(r.copy)}<br><a href="${r.sourceUrl}" target="_blank" rel="noopener noreferrer">${esc(r.source)} ↗</a></p><figure><img src="${r.image}" alt="${esc(r.alt)}"><figcaption><span>${esc(r.credit)}</span><a href="${r.url}" target="_blank" rel="noopener noreferrer">图像来源 ↗</a></figcaption></figure></section>`).join('')}</div>`}
     function setFilter(key,value){if(key==='era')era=value;if(key==='city')city=value;if(key==='topic')topic=value;render()}
-    function updateQuery(input){query=input.value;const start=input.selectionStart;render();const next=document.querySelector('.search input');if(next){next.focus();next.setSelectionRange(start,start)}}
+    function updateQuery(input){query=input.value;const start=input.selectionStart;render({reveal:false});const next=document.querySelector('.search input');if(next){next.focus();next.setSelectionRange(start,start)}}
     function filtered(){return records.filter(r=>(era==='全部'||r.era.includes(era)||r.date.includes(era))&&(city==='全部'||r.city===city)&&(topic==='全部'||r.topic===topic)&&(!query||`${r.title}${r.city}${r.era}${r.summary}${r.topic}`.toLowerCase().includes(query.toLowerCase())))}
     function row(r){const n=String(records.indexOf(r)+1).padStart(2,'0');return `<li><button class="archive-row" onclick="openRecord('${r.id}')"><span class="row-no">${n}</span><span class="row-main"><span class="row-title">${esc(r.title)}</span><span class="row-meta"><span>${esc(r.city)}</span><span>${esc(r.era)}</span><span>${esc(r.topic)}</span></span></span><span class="row-date">${esc(r.date)}</span><span class="row-arrow">→</span></button></li>`}
     function list(items){return `<ul class="archive-list">${items.map(row).join('')||'<li class="notice">没有匹配记录。调整筛选条件后再试。</li>'}</ul>`}
@@ -228,7 +236,59 @@
     function memory(){const saved=records.filter(r=>favorites.includes(r.id));return `<div class="page-title"><h1>记忆</h1><span>LOCAL<br>DEVICE ONLY</span></div><div class="memory-stats"><div class="stat"><b>${String(saved.length).padStart(2,'0')}</b><span>收藏档案</span></div><div class="stat"><b>${String(notes.length).padStart(2,'0')}</b><span>个人记录</span></div></div><div class="section-head"><span>收藏</span><strong>已标记档案</strong><span>${saved.length} 项</span></div>${list(saved)}<h2 class="rule-title">个人观察</h2>${notes.length?notes.map(n=>`<article class="memory-note"><strong>${esc((records.find(r=>r.id===n.record)||{}).title||'档案')}</strong><p>${esc(n.content)}</p><small>${esc(n.tag)}　/　${esc(n.date)}</small></article>`).join(''):'<p class="section-copy">详情页中的观察会保存在此浏览器。可收藏一条档案，或写下第一条记录。</p>'}<div class="footnote">收藏与观察不会自动上传；换浏览器或清除浏览数据后不会同步。</div>`}
     function exportData(){const blob=new Blob([JSON.stringify({format:'henan-field-index',version:1,exportedAt:new Date().toISOString(),favorites,notes},null,2)],{type:'application/json'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='henan-field-index.json';link.click();URL.revokeObjectURL(link.href);toast('本机备份已导出')}
     function profile(){return `<div class="page-title"><h1>说明</h1><span>NOTES<br>METHOD</span></div><div class="section-head"><span>项目</span><strong>河南段 / 田野索引</strong><span>2026</span></div><section class="profile-block"><h2>记录方法</h2><p>将地点、年代、发现与解释分开；优先引用政府、考古机构及保护规划公开资料。学术争议保留为问题，资料不足处标注“待核”。</p></section><section class="profile-block"><h2>图像说明</h2><p>照片用于呈现现状或参考物，不作为遗址复原。每张图保留来源与授权标记。</p></section><section class="profile-block"><h2>数据范围</h2><p>本演示选取仰韶村、二里头、郑州商城、隋唐洛阳城、北宋东京与瓠子堤相关线索，共六条。地点与开放情况需以来源方最新信息为准。</p></section><section class="profile-block"><h2>本机数据</h2><p>收藏和观察记录保存在当前浏览器，不包含原生版跨设备同步。</p><button class="submit" onclick="exportData()">导出本机备份</button></section><div class="footnote">项目视觉方向：International Typographic Style / 瑞士国际主义。以网格、左对齐无衬线、非对称层级、纪实影像与节制用色组织信息。</div>`}
-    function render(){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const content=document.getElementById('content');content.innerHTML=page==='home'?home():page==='explore'?explore():page==='memory'?memory():page==='detail'?detail():profile()}
+    let revealObserver=null;
+    function initScrollReveal(){
+      if(revealObserver){revealObserver.disconnect();revealObserver=null}
+      const content=document.getElementById('content');
+      const targets=content.querySelectorAll([
+        ':scope > .river-hero > .river-brand',
+        ':scope > .river-hero > .river-tagline',
+        ':scope > .river-hero > .river-deck',
+        ':scope > .river-hero > .river-gallery',
+        ':scope > .section-head',
+        ':scope > .river-story-list > .river-entry',
+        ':scope > .river-story-list > .river-entry figure',
+        ':scope > .archive-list > li',
+        ':scope > .page-title',
+        ':scope > .search',
+        ':scope > .filters',
+        ':scope > .countline',
+        ':scope > .detail-head',
+        ':scope > .detail-photo',
+        ':scope > .caption',
+        ':scope > .detail-tools',
+        ':scope > .detail-section',
+        ':scope > .source',
+        ':scope > .note-box',
+        ':scope > .memory-stats',
+        ':scope > .memory-note',
+        ':scope > .profile-block',
+        ':scope > .rule-title',
+        ':scope > .section-copy',
+        ':scope > .footnote'
+      ].join(','));
+      if(!targets.length)return;
+      if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        targets.forEach(node=>node.classList.add('is-revealed'));
+        return;
+      }
+      targets.forEach(node=>{
+        node.classList.add('scroll-reveal');
+        if(node.matches('.river-gallery,.river-entry figure,.detail-photo'))node.dataset.revealKind='image';
+        const siblings=[...node.parentElement.children].filter(el=>el.matches('.scroll-reveal')||el===node);
+        const order=siblings.indexOf(node);
+        node.style.setProperty('--reveal-delay',`${Math.min(Math.max(order,0)*65,260)}ms`);
+      });
+      revealObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        });
+      },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+      targets.forEach(node=>revealObserver.observe(node));
+    }
+    function render({reveal=true}={}){if(revealObserver){revealObserver.disconnect();revealObserver=null}document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const content=document.getElementById('content');content.innerHTML=page==='home'?home():page==='explore'?explore():page==='memory'?memory():page==='detail'?detail():profile();if(reveal)initScrollReveal()}
     render();
   </script>
 </body>
